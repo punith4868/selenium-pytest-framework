@@ -28,6 +28,14 @@ pipeline {
         always {
             archiveArtifacts artifacts: 'reports/**',
                              allowEmptyArchive: true
+	    publishHTML(target: [
+            reportDir: 'reports',
+            reportFiles: 'report.html',
+            reportName: 'Selenium Pytest Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: true
+        ])
         }
         success {
             echo 'Automation execution completed successfully!'
