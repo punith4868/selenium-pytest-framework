@@ -41,7 +41,7 @@ def test_blazedemo():
 	driver.quit()
 
 def test_login():
-	print("login executed successfully")
+	print("login executed successfully now !")
 
 
 def test_logout():
