@@ -36,6 +36,8 @@ pipeline {
             alwaysLinkToLastBuild: true,
             allowMissing: true
         ])
+        archiveArtifacts artifacts: 'screenshots/**/*.png',
+                 allowEmptyArchive: true
         }
         success {
             echo 'Automation execution completed successfully!'
