@@ -45,6 +45,7 @@ def test_blazedemo(driver):
     ).click()
 
     #assert False, "testing automatic quality failure"
+    #Testing automatic jenkins trigger
 
     time.sleep(2)
 
