@@ -19,7 +19,7 @@ pipeline {
         stage('Execute Automation Tests') {
             steps {
                 bat 'if not exist reports mkdir reports'
-                bat '"%PYTHON_HOME%\\python.exe" -m pytest -v -s test_sele.py --html=reports\\report.html --self-contained-html --junitxml=reports\junit-results.xml'
+                bat '"%PYTHON_HOME%\\python.exe" -m pytest -v -s test_sele.py --html=reports\\report.html --self-contained-html --junitxml=reports/junit-results.xml'
             }
         }
     }
