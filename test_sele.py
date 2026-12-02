@@ -44,7 +44,7 @@ def test_blazedemo(driver):
         f"{selected_row} td:first-of-type"
     ).click()
 
-    assert False, "testing automatic failure"
+    # assert False, "testing automatic failure"
 
     time.sleep(2)
 
