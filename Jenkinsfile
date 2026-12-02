@@ -26,6 +26,9 @@ pipeline {
 
     post {
         always {
+	    junit testResults: 'reports/junit-results.xml',
+      			  allowEmptyResults: true
+
             archiveArtifacts artifacts: 'reports/**',
                              allowEmptyArchive: true
 	    publishHTML(target: [
