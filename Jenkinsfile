@@ -22,6 +22,20 @@ pipeline {
                 bat '"%PYTHON_HOME%\\python.exe" -m pytest -v -s test_sele.py --html=reports\\report.html --self-contained-html --junitxml=reports/junit-results.xml'
             }
         }
+	stage('Quality Gate') {
+    steps {
+        script {
+            def result = readFile('reports/junit-results.xml')
+
+            if (result.contains('failures="0"') &&
+                result.contains('errors="0"')) {
+                echo 'QUALITY GATE PASSED'
+            } else {
+                error 'QUALITY GATE FAILED: Test failures detected'
+            }
+        }
+    }
+}
     }
 
     post {
